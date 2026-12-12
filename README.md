@@ -2,33 +2,34 @@
 
 Sistema de Gestión de Vinculación de Organizaciones para Mesas Sectoriales.
 
-Esta versión conserva el frontend React recibido e incorpora un backend REST con Express/TypeScript y una base de datos MySQL 8. La documentación de desarrollo se organiza bajo **SDD (Specification-Driven Development / desarrollo guiado por especificaciones)**.
+Esta versión conserva el frontend React recibido e incorpora un backend REST con Express/TypeScript y una base de datos **PostgreSQL**. La documentación de desarrollo se organiza bajo **SDD (Specification-Driven Development / desarrollo guiado por especificaciones)**.
 
 ## Estructura
 
 - `frontend/`: interfaz React + Vite.
-- `backend/`: API REST, autenticación JWT, validaciones y acceso a MySQL.
+- `backend/`: API REST, autenticación JWT, validaciones y acceso a PostgreSQL.
 - `backend/database/`: esquema y datos iniciales de la base de datos.
 - `docs/sdd/`: especificación del producto, criterios de aceptación, contratos, arquitectura, roadmap y matriz de verificación.
 
 ## Requisitos
 
 - Node.js 20 LTS o superior.
-- MySQL Server 8 en ejecución.
-- MySQL Workbench recomendado para ejecutar los scripts SQL.
+- PostgreSQL instalado y en ejecución.
+- pgAdmin 4 recomendado para administrar la base de datos y ejecutar los scripts SQL.
 
 ## Instalación inicial
 
-1. Inicia MySQL Server y abre MySQL Workbench.
-2. Si es una **base nueva**, ejecuta `backend/database/schema.sql` y después `backend/database/seed.sql`. Si ya tienes una base `sectorlink` creada con el esquema anterior, realiza primero un respaldo y ejecuta una sola vez `backend/database/migrate_from_original.sql` (no vuelvas a ejecutar el esquema nuevo encima de la base antigua).
-3. Copia `backend/.env.example` como `backend/.env` y configura `DB_USER`, `DB_PASSWORD` y `JWT_SECRET` (mínimo 32 caracteres).
-4. Desde esta carpeta raíz instala dependencias:
+1. Inicia el servicio de PostgreSQL y abre pgAdmin 4.
+2. Crea una base de datos llamada `sectorlink`.
+3. Abre **Query Tool** sobre la base de datos `sectorlink` y ejecuta `backend/database/schema.sql`. Después ejecuta `backend/database/seed.sql` para insertar los datos iniciales de las mesas sectoriales.
+4. Copia `backend/.env.example` como `backend/.env` y configura `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` y `JWT_SECRET` (mínimo 32 caracteres).
+5. Desde esta carpeta raíz instala las dependencias:
 
 ```powershell
 npm install
 ```
 
-5. Inicia frontend y backend juntos:
+6. Inicia frontend y backend juntos:
 
 ```powershell
 npm run dev
@@ -42,7 +43,7 @@ También puedes iniciar por separado: `npm run dev:api` y `npm run dev:web`.
 
 ## Estado de implementación
 
-El backend y los scripts de base de datos están generados. Deben ejecutarse en el computador donde está instalado MySQL y validarse con las pruebas de aceptación. El frontend que venía en el ZIP original todavía conserva almacenamiento de demostración con `localStorage`; la conexión completa de sus pantallas a la API está identificada como etapa 8 del roadmap SDD. No se debe interpretar la pantalla demo como datos persistidos en MySQL.
+El backend utiliza PostgreSQL y los scripts de base de datos se encuentran en `backend/database/`. Ejecuta y valida la aplicación en el computador donde está instalado PostgreSQL. Consulta `docs/sdd/tests/verification-matrix.md` para distinguir las funcionalidades implementadas de las pruebas que aún deben validarse.
 
 ## SDD — cómo continuar el proyecto
 
@@ -50,7 +51,7 @@ Antes de programar una mejora, revisa `docs/sdd/README.md`. Cada historia debe t
 
 ## Seguridad
 
-No compartas el archivo `backend/.env`, contraseñas ni tokens. Las cuentas creadas por registro público reciben rol `GESTOR`; no se permite escoger el rol privilegiado desde el formulario de registro. El administrador técnico se asigna manualmente desde MySQL después de verificar la cuenta.
+No compartas el archivo `backend/.env`, contraseñas ni tokens. Asegúrate de que `.env` esté incluido en `.gitignore` y no se suba a GitHub. Las cuentas creadas por registro público reciben rol `GESTOR`; no se permite escoger el rol privilegiado desde el formulario de registro. El administrador técnico se asigna manualmente desde pgAdmin después de verificar la cuenta.
 
 ## Nota funcional
 
